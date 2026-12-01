@@ -12,18 +12,18 @@
 :root{
   --bg:#FFFFFF; --surface:#F3F7FA; --ink:#13283A; --muted:#5B6D7D; --line:#D5E1EA;
   --accent:#1C8FCB; --warm:#E07A3F;
-  --c1:#1C8FCB; --c2:#E07A3F; --c3:#13283A; --c4:#2A8C7E; --c5:#7A4E9C;
+  --chance:#1F7A5A; --risk:#C8551F; --cc1:#1F7A5A; --cc2:#2A8C7E; --cc3:#1C6E99; --cr1:#C8551F; --cr2:#A8402B; --cr3:#D9822B;
   --display:"Fraunces", Georgia, "Times New Roman", serif;
   --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0E1A24; --surface:#16273A; --ink:#E6EEF4; --muted:#9DB0C0; --line:#2A4157;
   --accent:#4FB3E8; --warm:#F0995F;
-  --c1:#4FB3E8; --c2:#F0995F; --c3:#E6EEF4; --c4:#5CC4B2; --c5:#B48DD6; color-scheme:dark}}
+  --chance:#5FC08A; --risk:#F0995F; --cc1:#5FC08A; --cc2:#5CC4B2; --cc3:#4FB3E8; --cr1:#F0995F; --cr2:#E7795C; --cr3:#F2B661; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E1A24; --surface:#16273A; --ink:#E6EEF4; --muted:#9DB0C0; --line:#2A4157;
   --accent:#4FB3E8; --warm:#F0995F;
-  --c1:#4FB3E8; --c2:#F0995F; --c3:#E6EEF4; --c4:#5CC4B2; --c5:#B48DD6; color-scheme:dark}
+  --chance:#5FC08A; --risk:#F0995F; --cc1:#5FC08A; --cc2:#5CC4B2; --cc3:#4FB3E8; --cr1:#F0995F; --cr2:#E7795C; --cr3:#F2B661; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden}
@@ -32,11 +32,17 @@ header{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-
 h1{font-family:var(--display);font-weight:650;font-size:clamp(1.4rem,3.6vw,3.2rem);line-height:1.15;margin:0;text-wrap:balance}
 .count{font:500 clamp(.9rem,1.3vw,1.2rem) var(--body);color:var(--muted);white-space:nowrap}
 .count b{font-family:var(--display);color:var(--warm);font-size:1.4em}
-#stage{position:relative;min-height:0;min-width:0}
-#cloud{position:absolute;inset:0;width:100%;height:100%}
-#cloud text{cursor:pointer;transition:transform .7s cubic-bezier(.2,.8,.2,1),font-size .7s,opacity .5s}
-#cloud text:hover{opacity:.55}
-@media (prefers-reduced-motion:reduce){#cloud text{transition:none}}
+#stage{position:relative;min-height:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2vw;padding-top:1.5vh}
+.half{display:flex;flex-direction:column;min-height:0;min-width:0}
+.half + .half{border-left:2px dashed var(--line);padding-left:2vw}
+h2{margin:0;font:600 clamp(1rem,1.8vw,1.7rem) var(--body);display:flex;align-items:center;gap:.5em}
+h2::before{content:"";width:.6em;height:.6em;border-radius:50%;background:currentColor}
+h2.chance{color:var(--chance)} h2.risk{color:var(--risk)}
+.box{position:relative;flex:1;min-height:0}
+.cloud{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cloud text{cursor:pointer;transition:transform .7s cubic-bezier(.2,.8,.2,1),font-size .7s,opacity .5s}
+.cloud text:hover{opacity:.55}
+@media (prefers-reduced-motion:reduce){.cloud text{transition:none}}
 .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:clamp(1rem,2vw,1.6rem);text-align:center;padding:2rem}
 aside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;padding-left:2vw;border-left:2px solid var(--line);width:clamp(200px,22vw,360px)}
 aside .lead{font:600 clamp(.9rem,1.3vw,1.25rem) var(--body);margin:0;text-align:center}
@@ -62,7 +68,8 @@ body.noqr .app{grid-template-columns:1fr}
     <div class="count"><b id="n">0</b> <span id="nlabel">Beiträge</span></div>
   </header>
   <div id="stage">
-    <svg id="cloud" role="img" aria-label="Wortwolke"></svg>
+    <section class="half" data-cat="c"><h2 class="chance" id="hc">Chancen</h2><div class="box"><svg class="cloud" id="cloud-c" role="img" aria-label="Wortwolke Chancen"></svg></div></section>
+    <section class="half" data-cat="r"><h2 class="risk" id="hr">Risiken</h2><div class="box"><svg class="cloud" id="cloud-r" role="img" aria-label="Wortwolke Risiken"></svg></div></section>
     <div class="empty" id="empty">Noch keine Stichwörter. Scannen Sie den QR-Code und schreiben Sie los.</div>
   </div>
   <aside>
@@ -84,7 +91,7 @@ body.noqr .app{grid-template-columns:1fr}
 <script>
 const C = window.WOLKE, $ = id => document.getElementById(id);
 const KEY = "wolke-" + C.KANAL;
-$("frage").textContent = C.FRAGE;
+$("frage").textContent = C.FRAGE; $("hc").textContent = C.CHANCEN; $("hr").textContent = C.RISIKEN;
 
 /* ---------- Speicher (nur dieser Browser) ---------- */
 let S = {msgs:{}, reset:0, hidden:[]};
@@ -102,10 +109,11 @@ function ingest(m){
   if(!m || m.event !== "message" || !m.id || S.msgs[m.id]) return false;
   if(m.time * 1000 < S.reset) return false;
   let d; try{ d = JSON.parse(m.message); }catch(e){ return false; }
-  if(!d || !Array.isArray(d.w)) return false;
-  const w = d.w.filter(x => typeof x === "string").map(x => x.replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean).slice(0, 3);
-  if(!w.length) return false;
-  S.msgs[m.id] = {t:m.time, w};
+  if(!d) return false;
+  const fix = a => Array.isArray(a) ? a.filter(x => typeof x === "string").map(x => x.replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean).slice(0, 3) : [];
+  const c = fix(d.c), r = fix(d.r);
+  if(!c.length && !r.length) return false;
+  S.msgs[m.id] = {t:m.time, c, r};
   return true;
 }
 let es = null, dirty = false;
@@ -129,10 +137,10 @@ setInterval(() => { if(dirty){ dirty = false; save(); render(); } }, 600);
 
 /* ---------- Wörter zählen ---------- */
 function norm(w){ return w.toLowerCase().replace(/[.,;:!?„“"'»«()]+/g, "").replace(/\s+/g, " ").trim(); }
-function tally(){
+function tally(cat){
   const map = new Map();
-  Object.values(S.msgs).forEach(m => m.w.forEach(w => {
-    const k = norm(w); if(!k) return;
+  Object.values(S.msgs).forEach(m => (m[cat] || []).forEach(w => {
+    const k = cat + ":" + norm(w); if(k.length < 3) return;
     const e = map.get(k) || {k, n:0, forms:{}};
     e.n++; e.forms[w] = (e.forms[w] || 0) + 1; map.set(k, e);
   }));
@@ -150,16 +158,18 @@ let LAST = [];
 function layout(items, W, H){
   if(!items.length) return [];
   const max = items[0].n, min = items[items.length - 1].n;
-  const base = Math.min(W, H);
+  const base = Math.min(W * 1.3, H);
   let hi = base * (items.length < 4 ? .22 : .2), lo = Math.max(16, base * .05);
   for(let attempt = 0; attempt < 14; attempt++){
     const placed = [], out = [];
     let ok = true;
     for(const it of items){
       const r = max === min ? (items.length < 4 ? 1 : .45) : Math.sqrt((it.n - min) / (max - min));
-      const size = lo + (hi - lo) * r;
+      let size = lo + (hi - lo) * r;
       meas.font = FONT.replace("{s}", size);
-      const w = meas.measureText(it.label).width + size * .3, h = size * 1.05;
+      let w = meas.measureText(it.label).width + size * .3;
+      if(w > W * .88){ size *= W * .88 / w; w = W * .88; }
+      const h = size * 1.05;
       let pos = null;
       const start = hash(it.k) % 628 / 100;
       for(let t = 0; t < 900 && !pos; t += .1){
@@ -171,25 +181,22 @@ function layout(items, W, H){
       }
       if(!pos){ ok = false; break; }
       placed.push(pos);
-      out.push(Object.assign({}, it, {size, cx:pos.x + pos.w / 2, cy:pos.y + pos.h * .78, color:"var(--c" + (hash(it.k) % 5 + 1) + ")"}));
+      out.push(Object.assign({}, it, {size, cx:pos.x + pos.w / 2, cy:pos.y + pos.h * .78, color:"var(--c" + it.k[0] + (hash(it.k) % 3 + 1) + ")"}));
     }
     if(ok) return out;
     hi *= .9; lo = Math.max(12, lo * .93);
   }
   return [];
 }
-function render(){
-  const items = tally();
-  const total = Object.keys(S.msgs).length;
-  $("n").textContent = total; $("nlabel").textContent = total === 1 ? "Beitrag" : "Beiträge";
-  $("empty").hidden = items.length > 0;
-  $("tShow").hidden = !S.hidden.length;
-  const box = $("stage").getBoundingClientRect(), W = Math.max(200, box.width), H = Math.max(150, box.height);
-  const svg = $("cloud"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  LAST = layout(items, W, H);
-  const keep = new Set(LAST.map(i => i.k));
+let LAYOUT = {c:[], r:[]};
+function renderCat(cat){
+  const svg = $("cloud-" + cat), box = svg.parentNode.getBoundingClientRect();
+  const W = Math.max(150, box.width), H = Math.max(120, box.height);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const items = layout(tally(cat), W, H); LAYOUT[cat] = items;
+  const keep = new Set(items.map(i => i.k));
   [...svg.children].forEach(el => { if(!keep.has(el.dataset.k)) el.remove(); });
-  LAST.forEach(i => {
+  items.forEach(i => {
     let el = [...svg.children].find(e => e.dataset.k === i.k);
     if(!el){
       el = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -204,8 +211,16 @@ function render(){
     el.style.fontSize = i.size + "px"; el.style.opacity = 1;
     el.style.transform = `translate(${i.cx}px,${i.cy}px)`;
     const t = el.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "title"));
-    t.textContent = `${i.n}× · Klicken zum Ausblenden`;
+    t.textContent = `${i.n}× · zweimal klicken zum Ausblenden`;
   });
+  return items.length;
+}
+function render(){
+  const total = Object.keys(S.msgs).length;
+  $("n").textContent = total; $("nlabel").textContent = total === 1 ? "Beitrag" : "Beiträge";
+  const n = renderCat("c") + renderCat("r");
+  $("empty").hidden = n > 0;
+  $("tShow").hidden = !S.hidden.length;
 }
 
 /* ---------- Steuerung ---------- */
@@ -227,14 +242,20 @@ $("tReset").onclick = () => {
   S = {msgs:{}, reset:Date.now(), hidden:[]}; save(); render();
 };
 $("tPng").onclick = () => {
-  const box = $("stage").getBoundingClientRect(), k = 2, cv = document.createElement("canvas");
-  const head = 90; cv.width = box.width * k; cv.height = (box.height + head) * k;
-  const ctx = cv.getContext("2d"), cs = getComputedStyle(document.documentElement);
-  ctx.scale(k, k); ctx.fillStyle = getComputedStyle(document.body).backgroundColor; ctx.fillRect(0, 0, box.width, box.height + head);
-  ctx.fillStyle = cs.getPropertyValue("--ink"); ctx.font = '650 30px Fraunces, Georgia, serif'; ctx.textAlign = "left"; ctx.fillText(C.FRAGE, 10, 45);
+  const k = 2, head = 110, cv = document.createElement("canvas"), cs = getComputedStyle(document.documentElement);
+  const bc = $("cloud-c").getBoundingClientRect(), br = $("cloud-r").getBoundingClientRect();
+  const W = bc.width + br.width + 60, H = Math.max(bc.height, br.height) + head;
+  cv.width = W * k; cv.height = H * k; const ctx = cv.getContext("2d"); ctx.scale(k, k);
+  ctx.fillStyle = getComputedStyle(document.body).backgroundColor; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = cs.getPropertyValue("--ink"); ctx.font = '650 30px Fraunces, Georgia, serif'; ctx.textAlign = "left"; ctx.fillText(C.FRAGE, 10, 42);
+  ctx.font = '600 22px Inter, sans-serif';
+  ctx.fillStyle = cs.getPropertyValue("--chance"); ctx.fillText(C.CHANCEN, 10, 92);
+  ctx.fillStyle = cs.getPropertyValue("--risk"); ctx.fillText(C.RISIKEN, bc.width + 70, 92);
   ctx.textAlign = "center";
-  LAST.forEach(i => { ctx.font = FONT.replace("{s}", i.size); ctx.fillStyle = cs.getPropertyValue("--c" + (hash(i.k) % 5 + 1)); ctx.fillText(i.label, i.cx, i.cy + head); });
-  const a = document.createElement("a"); a.download = "Wortwolke.png"; a.href = cv.toDataURL("image/png"); a.click();
+  [["c", 0], ["r", bc.width + 60]].forEach(([cat, dx]) => LAYOUT[cat].forEach(i => {
+    ctx.font = FONT.replace("{s}", i.size); ctx.fillStyle = cs.getPropertyValue("--c" + cat + (hash(i.k) % 3 + 1)); ctx.fillText(i.label, i.cx + dx, i.cy + head);
+  }));
+  const a = document.createElement("a"); a.download = "Wortwolke_Chancen_Risiken.png"; a.href = cv.toDataURL("image/png"); a.click();
 };
 document.addEventListener("keydown", e => {
   if(e.target.tagName === "INPUT") return;

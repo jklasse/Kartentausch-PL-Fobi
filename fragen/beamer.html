@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fragenwand Beamer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Beamer view: title + progress on top, question cards in a wall, QR panel right (toggle with Q) */
+:root{
+  --bg:#FFFFFF; --surface:#F3F7FA; --ink:#13283A; --muted:#5B6D7D; --line:#D5E1EA;
+  --accent:#1C8FCB; --warm:#E07A3F; --ok:#1F7A5A; --okbg:#E6F3EC;
+  --n1:#FFF4E5; --n2:#EAF4FB; --n3:#F1ECF7; --n4:#EAF6F2;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1A24; --surface:#16273A; --ink:#E6EEF4; --muted:#9DB0C0; --line:#2A4157;
+  --accent:#4FB3E8; --warm:#F0995F; --ok:#5FC08A; --okbg:#173327;
+  --n1:#2B2418; --n2:#16293A; --n3:#241D33; --n4:#14302A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A24; --surface:#16273A; --ink:#E6EEF4; --muted:#9DB0C0; --line:#2A4157;
+  --accent:#4FB3E8; --warm:#F0995F; --ok:#5FC08A; --okbg:#173327;
+  --n1:#2B2418; --n2:#16293A; --n3:#241D33; --n4:#14302A; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden}
+.app{height:100vh;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:0 2vw;padding:3vh 2.5vw 2vh}
+header{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:2px solid var(--line);padding-bottom:1.6vh}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(1.4rem,3.4vw,3rem);line-height:1.15;margin:0;text-wrap:balance}
+.count{font:500 clamp(.9rem,1.3vw,1.2rem) var(--body);color:var(--muted);white-space:nowrap;text-align:right}
+.count b{font-family:var(--display);color:var(--ok);font-size:1.4em}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .6s}
+#wall{min-height:0;overflow:auto;padding:2vh 4px 4vh;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,300px),1fr));gap:1.4vw;align-content:start}
+.q{position:relative;border-radius:14px;padding:1em 1.1em 1em 1.1em;font:500 var(--fs,1.3rem)/1.35 var(--body);cursor:pointer;border:2px solid transparent;transition:opacity .4s,background .4s,transform .25s;animation:pop .45s ease}
+.q:hover{border-color:var(--line)}
+.q.done{background:var(--okbg)!important;color:var(--muted)}
+.q.done::after{content:"✓ geklärt";position:absolute;right:.7em;bottom:.45em;font:700 .65em var(--body);color:var(--ok);letter-spacing:.04em}
+.q.done{padding-bottom:1.6em}
+.q .x{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--muted);font-size:1rem;cursor:pointer;opacity:0;padding:4px 6px}
+.q:hover .x{opacity:1}
+body.open .q.done{display:none}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.q{animation:none;transition:none}}
+.empty{color:var(--muted);font-size:clamp(1rem,2vw,1.6rem);grid-column:1/-1;text-align:center;padding:10vh 2rem}
+aside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;padding-left:2vw;border-left:2px solid var(--line);width:clamp(200px,20vw,330px)}
+aside .lead{font:600 clamp(.9rem,1.3vw,1.25rem) var(--body);margin:0;text-align:center}
+#qr{background:#fff;padding:10px;border-radius:12px;width:100%;line-height:0}
+#qr svg{width:100%;height:auto}
+.link{font:600 clamp(.85rem,1.2vw,1.15rem) var(--body);color:var(--accent);text-align:center;word-break:break-all;margin:0}
+body.noqr aside{display:none}
+body.noqr .app{grid-template-columns:1fr}
+.tools{position:fixed;right:12px;bottom:10px;display:flex;gap:6px;opacity:0;transition:opacity .25s;flex-wrap:wrap;justify-content:flex-end}
+.tools:hover,.tools:focus-within,body.showtools .tools{opacity:1}
+.tools button,.tools label{font:500 .8rem var(--body);padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.tools .danger{border-color:var(--warm);color:var(--warm)}
+.status{position:fixed;left:12px;bottom:10px;font-size:.75rem;color:var(--muted)}
+.status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#aaa;margin-right:6px;vertical-align:middle}
+.status.on i{background:#2E8B57}.status.off i{background:var(--warm)}
+[hidden]{display:none!important}
+@media print{
+  body{overflow:visible}.app{height:auto;display:block}aside,.tools,.status{display:none}
+  #wall{overflow:visible;grid-template-columns:1fr 1fr}.q{break-inside:avoid;border:1px solid #ccc;animation:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1 id="titel">…</h1>
+    <div class="count"><b id="nd">0</b> von <span id="nt">0</span> geklärt<div class="bar"><i id="bar"></i></div></div>
+  </header>
+  <div id="wall"><p class="empty" id="empty">Noch keine Fragen. Scannen Sie den QR-Code und stellen Sie Ihre Frage.</p></div>
+  <aside>
+    <p class="lead">Frage stellen per Handy</p>
+    <div id="qr"></div>
+    <p class="link" id="link"></p>
+  </aside>
+</div>
+<div class="status" id="status"><i></i><span>Verbinde …</span></div>
+<div class="tools" aria-label="Steuerung">
+  <button id="tOpen" aria-pressed="false" title="Taste O">Nur offene Fragen</button>
+  <button id="tQr" title="Taste Q">QR ein/aus</button>
+  <button id="tFs" title="Taste F">Vollbild</button>
+  <button id="tSave" title="Sicherungsdatei für Tag 2 oder einen anderen Rechner">Sichern</button>
+  <label title="Sicherungsdatei laden">Laden<input type="file" id="tLoad" accept=".json,application/json" hidden></label>
+  <button id="tPrint">Drucken / PDF</button>
+  <button id="tShow" hidden>Ausgeblendete zeigen</button>
+  <button id="tReset" class="danger">Neu starten</button>
+</div>
+<script src="../wolke/qrcode.js"></script>
+<script src="config.js"></script>
+<script>
+const C = window.FRAGEN, $ = id => document.getElementById(id);
+const KEY = "fragen-" + C.KANAL;
+$("titel").textContent = C.TITEL;
+
+/* ---------- Speicher (nur dieser Browser, plus Sicherungsdatei) ---------- */
+let S = {msgs:{}, done:[], hidden:[], reset:0};
+try{ const s = JSON.parse(localStorage.getItem(KEY) || "null"); if(s && s.msgs) S = Object.assign(S, s); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- QR und Link ---------- */
+const inputUrl = new URL("./" + location.search, location.href).href;
+$("link").textContent = inputUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+if(location.protocol === "file:"){ $("qr").style.cssText = "background:none;line-height:1.4;color:var(--muted);font-size:.9rem"; $("qr").textContent = "QR-Code erscheint, sobald die Seite im Internet liegt."; }
+else { const q = qrcode(0, "M"); q.addData(inputUrl); q.make(); $("qr").innerHTML = q.createSvgTag({cellSize:8, margin:2}); }
+
+/* ---------- Empfang über ntfy.sh ---------- */
+function ingest(m){
+  if(!m || m.event !== "message" || !m.id || S.msgs[m.id]) return false;
+  if(m.time * 1000 < S.reset) return false;
+  let d; try{ d = JSON.parse(m.message); }catch(e){ return false; }
+  if(!d || typeof d.q !== "string") return false;
+  const q = d.q.replace(/\s+/g, " ").trim().slice(0, 200);
+  if(q.length < 3) return false;
+  S.msgs[m.id] = {t:m.time, q};
+  return true;
+}
+let es = null, dirty = false;
+function setStatus(on){ const el = $("status"); el.className = "status " + (on ? "on" : "off"); el.lastChild.textContent = on ? "Live verbunden" : "Verbindung unterbrochen, versuche erneut …"; }
+function connect(){
+  try{ if(es) es.close(); }catch(e){}
+  es = new EventSource(C.DIENST + "/" + C.KANAL + "/sse?since=all");
+  es.onopen = () => setStatus(true);
+  es.onerror = () => setStatus(false);
+  es.onmessage = e => { try{ if(ingest(JSON.parse(e.data))) dirty = true; }catch(err){} };
+}
+async function poll(){
+  try{
+    const r = await fetch(C.DIENST + "/" + C.KANAL + "/json?poll=1&since=all");
+    if(!r.ok) return;
+    (await r.text()).split("\n").forEach(l => { if(l.trim()){ try{ if(ingest(JSON.parse(l))) dirty = true; }catch(e){} } });
+  }catch(e){}
+}
+setInterval(() => { if(es && es.readyState !== 1) poll(); }, 20000);
+setInterval(() => { if(dirty){ dirty = false; save(); render(); } }, 600);
+
+/* ---------- Darstellung ---------- */
+function render(){
+  const list = Object.entries(S.msgs).filter(([id]) => !S.hidden.includes(id)).sort((a, b) => a[1].t - b[1].t);
+  const wall = $("wall"), keep = new Set(list.map(([id]) => id));
+  [...wall.querySelectorAll(".q")].forEach(el => { if(!keep.has(el.dataset.id)) el.remove(); });
+  list.forEach(([id, m], i) => {
+    let el = wall.querySelector(`.q[data-id="${CSS.escape(id)}"]`);
+    if(!el){
+      el = document.createElement("div"); el.className = "q"; el.dataset.id = id; el.tabIndex = 0;
+      el.style.background = `var(--n${i % 4 + 1})`;
+      const t = document.createElement("span"); t.textContent = m.q; el.appendChild(t);
+      const x = document.createElement("button"); x.className = "x"; x.textContent = "✕"; x.title = "Frage ausblenden (zweimal klicken)";
+      x.addEventListener("click", ev => { ev.stopPropagation(); hideQ(id); });
+      el.appendChild(x);
+      el.addEventListener("click", () => toggleDone(id));
+      el.addEventListener("keydown", ev => { if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); toggleDone(id); } });
+      wall.appendChild(el);
+    }
+    el.classList.toggle("done", S.done.includes(id));
+  });
+  const n = list.length, d = list.filter(([id]) => S.done.includes(id)).length;
+  $("nt").textContent = n; $("nd").textContent = d; $("bar").style.width = n ? (100 * d / n) + "%" : "0";
+  $("empty").hidden = n > 0; $("tShow").hidden = !S.hidden.length;
+  const fs = n <= 6 ? 1.6 : n <= 12 ? 1.35 : n <= 20 ? 1.15 : n <= 32 ? 1 : .9;
+  wall.style.setProperty("--fs", fs + "rem"); wall.style.setProperty("--cw", Math.round(fs * 230) + "px");
+}
+function toggleDone(id){ const i = S.done.indexOf(id); if(i < 0) S.done.push(id); else S.done.splice(i, 1); save(); render(); }
+let pendingHide = null;
+function hideQ(id){
+  if(pendingHide !== id){ pendingHide = id; flash("Frage ausblenden? Zum Bestätigen noch einmal auf ✕ klicken."); setTimeout(() => { if(pendingHide === id) pendingHide = null; }, 4000); return; }
+  pendingHide = null; S.hidden.push(id); save(); render(); flash("Frage ist ausgeblendet.");
+}
+let flashT; function flash(txt){ const el = $("status"); el.lastChild.textContent = txt; clearTimeout(flashT); flashT = setTimeout(() => setStatus(es && es.readyState === 1), 4000); }
+
+/* ---------- Steuerung ---------- */
+function toggleQr(){ document.body.classList.toggle("noqr"); try{ localStorage.setItem(KEY + "-noqr", document.body.classList.contains("noqr") ? "1" : ""); }catch(e){} }
+try{ if(localStorage.getItem(KEY + "-noqr")) document.body.classList.add("noqr"); }catch(e){}
+function toggleOpen(){ const on = document.body.classList.toggle("open"); $("tOpen").setAttribute("aria-pressed", on); }
+function fullscreen(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+$("tQr").onclick = toggleQr; $("tFs").onclick = fullscreen; $("tOpen").onclick = toggleOpen;
+$("tShow").onclick = () => { S.hidden = []; save(); render(); };
+$("tPrint").onclick = () => print();
+$("tSave").onclick = () => {
+  const blob = new Blob([JSON.stringify(Object.assign({art:"fragenwand", titel:C.TITEL, gesichert:new Date().toISOString()}, S), null, 1)], {type:"application/json"});
+  const a = document.createElement("a"); a.download = "Fragenwand_" + new Date().toISOString().slice(0, 10) + ".json"; a.href = URL.createObjectURL(blob); a.click();
+};
+$("tLoad").onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const d = JSON.parse(await f.text());
+    if(!d || !d.msgs) throw 0;
+    Object.entries(d.msgs).forEach(([id, m]) => { if(m && typeof m.q === "string") S.msgs[id] = {t:+m.t || 0, q:m.q.slice(0, 200)}; });
+    (d.done || []).forEach(id => { if(!S.done.includes(id)) S.done.push(id); });
+    (d.hidden || []).forEach(id => { if(!S.hidden.includes(id)) S.hidden.push(id); });
+    save(); render(); flash("Sicherung geladen.");
+  }catch(err){ flash("Diese Datei ist keine Sicherung der Fragenwand."); }
+  e.target.value = "";
+};
+let resetArmed = false;
+$("tReset").onclick = () => {
+  if(!resetArmed){ resetArmed = true; $("tReset").textContent = "Wirklich alles leeren?"; setTimeout(() => { resetArmed = false; $("tReset").textContent = "Neu starten"; }, 4000); return; }
+  resetArmed = false; $("tReset").textContent = "Neu starten";
+  S = {msgs:{}, done:[], hidden:[], reset:Date.now()}; save(); $("wall").querySelectorAll(".q").forEach(el => el.remove()); render();
+};
+document.addEventListener("keydown", e => {
+  if(e.target.tagName === "INPUT") return;
+  const k = e.key.toLowerCase();
+  if(k === "q") toggleQr(); else if(k === "f") fullscreen(); else if(k === "o") toggleOpen(); else if(k === "h") document.body.classList.toggle("showtools");
+});
+render(); connect();
+</script>
+</body>
+</html>

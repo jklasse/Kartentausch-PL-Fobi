@@ -41,6 +41,11 @@ input{font:500 1.15rem var(--body);padding:12px 14px;border-radius:10px;border:1
 .thanks li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:500}
 footer{font-size:.8rem;color:var(--muted)}
 [hidden]{display:none!important}
+.cat{margin:6px 0 -4px;font:600 1rem var(--body);display:flex;align-items:center;gap:8px}
+.cat::before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor}
+.cat.chance{color:var(--ok)}.cat.risk{color:var(--warm)}
+.sr{font-size:0}.sr input{font-size:1.15rem}
+.thanks li.r{border-color:var(--warm)}.thanks li.c{border-color:var(--ok)}
 </style>
 </head>
 <body>
@@ -52,15 +57,12 @@ footer{font-size:.8rem;color:var(--muted)}
   </header>
 
   <form class="card" id="form" autocomplete="off">
-    <label>Stichwort
-      <input id="w1" maxlength="40" required enterkeyhint="send" placeholder="z. B. Verantwortung">
-    </label>
-    <label>Zweites Stichwort (freiwillig)
-      <input id="w2" maxlength="40" enterkeyhint="send">
-    </label>
-    <label>Drittes Stichwort (freiwillig)
-      <input id="w3" maxlength="40" enterkeyhint="send">
-    </label>
+    <p class="cat chance" id="lc">Chancen</p>
+    <label class="sr">Chance 1<input id="c1" maxlength="40" enterkeyhint="next" placeholder="z. B. Entlastung"></label>
+    <label class="sr">Chance 2<input id="c2" maxlength="40" enterkeyhint="next" placeholder="weitere Chance (freiwillig)"></label>
+    <p class="cat risk" id="lr">Risiken</p>
+    <label class="sr">Risiko 1<input id="r1" maxlength="40" enterkeyhint="next" placeholder="z. B. Abhängigkeit"></label>
+    <label class="sr">Risiko 2<input id="r2" maxlength="40" enterkeyhint="send" placeholder="weiteres Risiko (freiwillig)"></label>
     <button class="btn" id="send" type="submit">Absenden</button>
     <p class="msg" id="msg" role="status"></p>
   </form>
@@ -78,32 +80,35 @@ footer{font-size:.8rem;color:var(--muted)}
 <script>
 const C = window.WOLKE, $ = id => document.getElementById(id);
 $("frage").textContent = C.FRAGE; $("hinweis").textContent = C.HINWEIS;
+$("lc").textContent = C.CHANCEN; $("lr").textContent = C.RISIKEN;
+const IDS = ["c1","c2","r1","r2"];
 document.title = "Wortwolke · " + C.FRAGE;
 
 function clean(s){ return s.replace(/\s+/g," ").trim().slice(0,40); }
 
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
-  const words = ["w1","w2","w3"].map(id => clean($(id).value)).filter(Boolean);
-  if(!words.length){ $("msg").textContent = "Bitte mindestens ein Stichwort eintragen."; return; }
+  const c = ["c1","c2"].map(id => clean($(id).value)).filter(Boolean);
+  const r = ["r1","r2"].map(id => clean($(id).value)).filter(Boolean);
+  if(!c.length && !r.length){ $("msg").textContent = "Bitte mindestens ein Stichwort eintragen."; return; }
   $("send").disabled = true; $("msg").textContent = "Wird gesendet …";
   let ok = false;
   for(let i=0; i<3 && !ok; i++){
     try{
-      const r = await fetch(C.DIENST + "/" + C.KANAL, {method:"POST", body: JSON.stringify({v:1, w:words})});
-      ok = r.ok;
-      if(!ok && r.status !== 429) break;
+      const resp = await fetch(C.DIENST + "/" + C.KANAL, {method:"POST", body: JSON.stringify({v:2, c, r})});
+      ok = resp.ok;
+      if(!ok && resp.status !== 429) break;
     }catch(err){}
     if(!ok) await new Promise(res => setTimeout(res, 2500*(i+1)));
   }
   $("send").disabled = false;
   if(!ok){ $("msg").textContent = "Das hat nicht geklappt. Bitte prüfen Sie die Internetverbindung und tippen Sie noch einmal auf „Absenden“."; return; }
   $("msg").textContent = "";
-  $("sent").replaceChildren(...words.map(w => { const li = document.createElement("li"); li.textContent = w; return li; }));
-  ["w1","w2","w3"].forEach(id => $(id).value = "");
+  $("sent").replaceChildren(...c.map(w => [w,"c"]).concat(r.map(w => [w,"r"])).map(([w,k]) => { const li = document.createElement("li"); li.textContent = w; li.className = k; return li; }));
+  IDS.forEach(id => $(id).value = "");
   $("form").hidden = true; $("thanks").hidden = false;
 });
-$("more").addEventListener("click", () => { $("thanks").hidden = true; $("form").hidden = false; $("w1").focus(); });
+$("more").addEventListener("click", () => { $("thanks").hidden = true; $("form").hidden = false; $("c1").focus(); });
 </script>
 </body>
 </html>

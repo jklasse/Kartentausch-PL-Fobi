@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fragenwand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F3F7FA; --surface:#FFFFFF; --ink:#13283A; --muted:#5B6D7D; --line:#D5E1EA;
+  --accent:#1C8FCB; --accent-ink:#FFFFFF; --warm:#E07A3F; --ok:#2E8B57;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1A24; --surface:#16273A; --ink:#E6EEF4; --muted:#9DB0C0; --line:#2A4157;
+  --accent:#4FB3E8; --accent-ink:#06121C; --warm:#F0995F; --ok:#5FC08A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A24; --surface:#16273A; --ink:#E6EEF4; --muted:#9DB0C0; --line:#2A4157;
+  --accent:#4FB3E8; --accent-ink:#06121C; --warm:#F0995F; --ok:#5FC08A; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding-block:28px 40px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:20px}
+.kicker{font:600 .78rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--warm);margin:0}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.2;margin:4px 0 0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px -18px rgba(19,40,58,.45);display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--muted)}
+textarea{font:500 1.1rem/1.4 var(--body);padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%;min-height:120px;resize:vertical}
+.left{font-size:.8rem;color:var(--muted);text-align:right;margin:-6px 0 0}
+.btn{font:600 1.05rem var(--body);padding:14px 16px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;width:100%}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.msg{min-height:1.4em;font-size:.95rem;margin:0;color:var(--warm)}
+.thanks{text-align:center}
+.thanks .big{font-family:var(--display);font-size:1.8rem;font-weight:650;color:var(--ok);margin:0}
+.thanks blockquote{margin:0;padding:12px 14px;border-left:4px solid var(--warm);background:var(--bg);border-radius:8px;text-align:left;font-weight:500}
+footer{font-size:.8rem;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="kicker">Fragenwand</p>
+    <h1 id="titel">…</h1>
+    <p class="sub" id="hinweis"></p>
+  </header>
+
+  <form class="card" id="form" autocomplete="off">
+    <label for="q">Ihre Frage</label>
+    <textarea id="q" maxlength="200" required placeholder="z. B. Darf ich KI-Texte meiner Schülerinnen und Schüler bewerten?"></textarea>
+    <p class="left" id="left">200 Zeichen frei</p>
+    <button class="btn" id="send" type="submit">Frage an die Wand senden</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+
+  <section class="card thanks" id="thanks" hidden>
+    <p class="big">Danke!</p>
+    <p style="margin:0">Ihre Frage hängt jetzt an der Fragenwand:</p>
+    <blockquote id="sent"></blockquote>
+    <button class="btn ghost" id="more" type="button">Noch eine Frage stellen</button>
+  </section>
+
+  <footer>Die Eingabe ist anonym. Bitte keine Namen oder persönlichen Daten eintragen. Die Fragen werden über den Dienst ntfy.sh an die Beamer-Ansicht übertragen und auf dem Dienst nach 12 Stunden automatisch gelöscht.</footer>
+</main>
+<script src="config.js"></script>
+<script>
+const C = window.FRAGEN, $ = id => document.getElementById(id);
+$("titel").textContent = C.TITEL; $("hinweis").textContent = C.HINWEIS;
+$("q").addEventListener("input", () => { $("left").textContent = (200 - $("q").value.length) + " Zeichen frei"; });
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const q = $("q").value.replace(/\s+/g, " ").trim().slice(0, 200);
+  if(q.length < 3){ $("msg").textContent = "Bitte eine Frage eintragen."; return; }
+  $("send").disabled = true; $("msg").textContent = "Wird gesendet …";
+  let ok = false;
+  for(let i = 0; i < 3 && !ok; i++){
+    try{
+      const r = await fetch(C.DIENST + "/" + C.KANAL, {method:"POST", body: JSON.stringify({v:1, q})});
+      ok = r.ok;
+      if(!ok && r.status !== 429) break;
+    }catch(err){}
+    if(!ok) await new Promise(res => setTimeout(res, 2500 * (i + 1)));
+  }
+  $("send").disabled = false;
+  if(!ok){ $("msg").textContent = "Das hat nicht geklappt. Bitte prüfen Sie die Internetverbindung und tippen Sie noch einmal auf „Senden“."; return; }
+  $("msg").textContent = ""; $("sent").textContent = q; $("q").value = ""; $("left").textContent = "200 Zeichen frei";
+  $("form").hidden = true; $("thanks").hidden = false;
+});
+$("more").addEventListener("click", () => { $("thanks").hidden = true; $("form").hidden = false; $("q").focus(); });
+</script>
+</body>
+</html>

@@ -1,9 +1,11 @@
-/* Einstellungen der Wortwolke. Hier kann die Frage geändert werden.
+/* Einstellungen der Wortwolke. Hier können Frage und Überschriften geändert werden.
    KANAL nur ändern, wenn eine ganz neue Wolke (z. B. für eine andere Fortbildung) gewünscht ist.
    Mit ?k=NAME an der Adresse lässt sich ebenfalls ein eigener Kanal wählen. */
 window.WOLKE = {
-  FRAGE: "Ihr erster Gedanke zu KI nach der Lesung?",
-  HINWEIS: "Ein Stichwort oder ein kurzer Begriff genügt.",
+  FRAGE: "Ihr erster Gedanke nach der Lesung",
+  HINWEIS: "Welche Chancen, welche Risiken von KI kommen Ihnen in den Sinn? Ein Stichwort pro Feld genügt.",
+  CHANCEN: "Chancen",
+  RISIKEN: "Risiken",
   KANAL: "phfobi-wolke-xvr0ks1bqk",
   DIENST: "https://ntfy.sh"
 };
