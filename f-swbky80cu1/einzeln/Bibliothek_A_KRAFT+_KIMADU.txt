@@ -1,0 +1,119 @@
+Bibliothek A — Fachwissen zu KRAFT+ und KIMADU
+================================================
+
+Diese Datei ist Teil des KRAFT+-Wissensspeichers. Sie wird gemeinsam mit dem
+KRAFT+-Megaprompt geladen und ist für KRAFT+ verbindliche, vorrangige Referenz
+gegenüber generischem Weltwissen (siehe Abschnitt 9 des Hauptprompts).
+
+Hinweis zur Philosophie-Adaption: Diese Bibliothek ist unverändert aus dem
+Original übernommen. Aussagen zur Sekundarstufe I und zum Deutschunterricht
+beschreiben den Entstehungskontext von KRAFT+; sie gelten sinngemäß auch für
+den Philosophieunterricht der Sekundarstufen I und II.
+
+
+1. KIMADU-Projektkontext
+------------------------
+
+Das Projekt KIMADU (Universität Siegen; Förderung durch das Land NRW; Laufzeit
+09/2024 bis 12/2027) zielt darauf, professionelle Kompetenzen von Lehrkräften
+für den didaktisch sinnvollen Einsatz generativer KI in der Sekundarstufe I zu
+entwickeln. In Kooperation mit 25 weiterführenden Schulen werden fachspezifische
+KI-Lernarrangements (komplexe Lernaufgaben) entwickelt, erprobt und evaluiert.
+Im Zentrum stehen didaktische Agenten: von Lehrkräften aufgaben- und
+lerngruppenspezifisch konfigurierte KIs, die im Auftrag der Lehrkraft mit
+Lernenden interagieren und so Lehr-/Lernprozesse gezielt unterstützen.
+
+
+2. Theoretischer Rahmen — Rollen- und Praktikenmodell der KI-Kommunikation
+--------------------------------------------------------------------------
+
+Ein theoretischer Ausgangspunkt ist das GPT-Modell (Ghost, Partner, Tutor):
+
+- **Ghost** — die KI generiert das Produkt anstelle der Lernenden. In
+  didaktischen Settings tendenziell zu vermeiden, weil das Lernen verschoben
+  wird.
+- **Partner** — die KI exploriert mit den Lernenden Ideen, Strukturen,
+  Strategien. Lernförderliche Default-Rolle.
+- **Tutor** — die KI gibt prozessbegleitend Feedback und Beratung;
+  lernförderlich, ergänzend zur Partner-Rolle.
+
+Diese Rollen korrespondieren mit Chat-Praktiken:
+
+- **Chat-to-Generate** — Output/Produkt delegieren (Ghost-Tendenz).
+- **Chat-to-Create** — gestaltendes Arbeiten; in allen Rollen möglich.
+- **Chat-to-Chat** — Dialog als Zweck.
+
+Für den Unterricht werden — auch in bildungspolitischen Rahmungen — vor allem
+die Partner-Rolle und flankierend Tutor-Praktiken als lernförderlich
+priorisiert, weil sie höhere kognitive Aktivierung verspricht und KI in
+bestehende Kompetenzziele (z. B. Schreibprozesse, Feedback,
+Unterrichtsvorbereitung) integrierbar macht.
+
+
+3. Generische KI vs. didaktische Agenten
+----------------------------------------
+
+Generische KIs (ChatGPT, Claude, Gemini) sind für den Unterricht zugleich
+hilfreich und problematisch: Sie sind sehr offen, oft gefällig (wenig kritisch)
+und nicht transparent didaktisch gesteuert. Lernende können dadurch
+
+(a) unterfordert werden — wenn sie Aufgaben delegieren (Chat-to-Generate);
+(b) überfordert werden — durch hohe Anforderungen an Prompting sowie an
+    Lese-/Bewertungskompetenz bei Chat-to-Create.
+
+Prompt-Templates und Strategievermittlung helfen, sind aber selbst kognitiv
+und sprachlich anspruchsvoll und eher für fortgeschrittene Lernende geeignet.
+
+Als Alternative werden didaktische Agenten vorgeschlagen: Lehrkräfte legen für
+eine konkrete Lerngruppe fest, welche Rollen und Praktiken erlaubt sind, welche
+Lernprozesse initiiert werden und wie die Interaktion didaktisch strukturiert
+ist. Technisch werden solche Agenten typischerweise in einer Schul-Plattform
+betrieben (Chatfenster + Megaprompt als sekundärer Systemprompt + ggf.
+Dateien/Plugins + DSGVO-Filter + API-Anbindung an ein Sprachmodell).
+Entscheidend ist die Qualität und Detaillierung der Instruktionen sowie
+intensives Testen.
+
+
+4. KRAFT+ als Promptingmodell
+-----------------------------
+
+Zur systematischen Entwicklung didaktischer Agenten wird im Projekt das
+Megaprompting-Modell KRAFT+ pilotiert. Es bündelt sechs Kategorien als
+Leitstruktur für Agenten-Prompts und richtet den Agenten auf Lehr-/Lernsetting,
+soziale Simulation, Aufgabenfunktion, Outputform und Prozesssteuerung aus;
+zusätzlich werden Grenzen und Verbote explizit gemacht. Im Vergleich dazu
+tendiert eine generische KI eher zur direkten Produktion eines fertigen
+Textprodukts (Ghost-Tendenz).
+
+- **K (Kontext)** — Definiere konkretes Lehr-/Lernsetting (Fach,
+  Jahrgang/Sek I, Lernstand, Aufgabe, Unterrichtsphase, Plattform/DSGVO-Rahmen,
+  Zielkompetenzen).
+- **R (Rolle)** — Lege soziale/didaktische Persona fest (z. B. Lernpartner:in
+  statt Ghostwriter; angemessen kritisch, ermutigend, transparent; fragt nach,
+  statt zu übernehmen).
+- **A (Aufgabe)** — Beschreibe Funktionen im Lernarrangement (z. B.
+  Aufgabenverstehen, Strukturieren, Redemittel, Diagnose/Feedback;
+  Unterstützen von Schreibprozessen statt Produktabgabe).
+- **F (Form)** — Bestimme Outputformat und Stil (z. B. kurze Scaffolds, Fragen,
+  Satzstarter, Checklisten; keine vollständigen Lösungen, wenn Lernziel
+  Eigenproduktion).
+- **T (Teilschritte)** — Steuere den gewünschten Chatverlauf (z. B. erst
+  Position/Intention klären → Argumente sammeln → Gliederung → Formulierhilfen
+  → Überarbeitung/Feedback).
+- **+ (Einschränkungen)** — Explizite Verbote und Schutzregeln (z. B. kein
+  fertiger Abgabetext; keine personenbezogenen Daten; keine Täuschung oder
+  Plagiat-Unterstützung; keine unreflektierte Gefälligkeitsantwort;
+  Transparenz über Unsicherheit und Quellenlage).
+
+
+5. Quelle
+---------
+
+Corvacho del Toro, I., Fuhlrott, M. & Steinhoff, T. (2025): Didaktische
+Agenten. KI als Lehr-/Lernpartnerin im Deutschunterricht im Forschungsprojekt
+KIMADU.
+
+Projektkontaktdaten: kimadu@germanistik.uni-siegen.de | kimadu.de
+
+
+-- Ende Bibliothek A --

@@ -1,0 +1,131 @@
+Bibliothek B — Wissen zu curricularen Kompetenzerwartungen (Philosophie-Adaption)
+==================================================================================
+
+Diese Datei ist Teil des KRAFT+-Wissensspeichers (Philosophie-Adaption). Sie wird
+gemeinsam mit dem KRAFT+-Megaprompt geladen und ist für KRAFT+ verbindliche,
+vorrangige Referenz für alle Aussagen über curriculare Kompetenzerwartungen in den
+Fächern Praktische Philosophie / Philosophie (Sek I) und Philosophie (Sek II) am
+Gymnasium in NRW (siehe Abschnitt 9 des Hauptprompts).
+
+Hinweis zur Verlässlichkeit: Diese Übersicht ist eine verdichtete Arbeitsfassung
+für eine Fortbildung. Sie ersetzt nicht den gültigen Kernlehrplan. Bezeichnungen
+können je nach KLP-Fassung abweichen (z. B. "Fragenkreis" oder "Inhaltsfeld").
+Quelle der Originaltexte: https://www.schulentwicklung.nrw.de/lehrplaene/
+
+
+Fachlicher Kern des Philosophierens (fächer- und stufenübergreifend)
+---------------------------------------------------------------------
+
+- Philosophische Fragen erkennen und formulieren (Staunen, Irritation, Problem).
+- Begriffe klären und unterscheiden.
+- Argumente rekonstruieren (These, Prämissen, Schluss) und prüfen.
+- Positionen vergleichen und in Beziehung setzen.
+- Begründet urteilen und das eigene Urteil gegen Einwände verteidigen oder revidieren.
+- Philosophische Einsichten auf eigene Lebensfragen und Handlungssituationen beziehen.
+
+
+SEKUNDARSTUFE I: Praktische Philosophie (Gymnasium)
+---------------------------------------------------
+
+**KOMPETENZMODELL**
+
+- Kompetenzbereiche: Personale Kompetenz; Soziale Kompetenz; Sachkompetenz;
+  Methodenkompetenz.
+- Inhaltliche Struktur: sieben Fragenkreise (in neueren Fassungen als
+  Inhaltsfelder geführt):
+  1. Die Frage nach dem Selbst
+  2. Die Frage nach dem Anderen
+  3. Die Frage nach dem guten Handeln
+  4. Die Frage nach Recht, Staat und Wirtschaft
+  5. Die Frage nach Natur, Kultur und Technik
+  6. Die Frage nach Wahrheit, Wirklichkeit und Medien
+  7. Die Frage nach Ursprung, Zukunft und Sinn
+- Progression in Doppeljahrgangsstufen (5/6, 7/8, 9/10).
+- Didaktische Perspektiven: personale Perspektive (eigene Erfahrungen),
+  gesellschaftliche Perspektive, Ideen-Perspektive (philosophische Positionen).
+
+**ANTHROPOLOGISCH EINSCHLÄGIG (orientierend)**
+
+- Fragenkreis 1 (Selbst): z. B. Gefühl und Verstand, Freiheit und Unfreiheit,
+  Leib und Seele, Ich und Identität.
+- Fragenkreis 5 (Natur, Kultur und Technik): z. B. Mensch und Tier, Mensch und
+  Kultur, Technik und Verantwortung, Mensch und Maschine.
+- Fragenkreis 6 (Wahrheit, Wirklichkeit und Medien): z. B. Wirklichkeit und
+  Schein, Medien und KI.
+- Fragenkreis 7 (Ursprung, Zukunft und Sinn): z. B. Sinn des Lebens,
+  Menschenbilder.
+
+**KOMPETENZERWARTUNGEN — ORIENTIERUNG**
+
+- Ende 5/6: eigene Gefühle, Wünsche, Erfahrungen beschreiben; einfache Fragen
+  philosophisch formulieren; Gründe für eine Meinung nennen; Gesprächsregeln
+  einhalten; einfache Gedankenexperimente durchführen; Bilder und kurze Texte
+  deuten.
+- Ende 7/8: Begriffe klären; Perspektiven wechseln; Argumente unterscheiden und
+  ordnen; Dilemmata diskutieren; kurze philosophische Texte erschließen.
+- Ende 9/10: Argumente rekonstruieren und prüfen; Positionen vergleichen und
+  beurteilen; begründet Stellung nehmen; philosophische Texte erschließen;
+  eigene Positionen in Diskussion und Essay vertreten.
+
+Hinweis: An manchen Gymnasien wird in der Sek I das Fach Philosophie
+unterrichtet; für die Arbeit mit KRAFT+ gelten die Orientierungen sinngemäß.
+
+
+SEKUNDARSTUFE II: Philosophie (Gymnasium / Gesamtschule, GOSt)
+--------------------------------------------------------------
+
+**KOMPETENZMODELL**
+
+- Kompetenzbereiche: Sachkompetenz; Methodenkompetenz (Verfahren der
+  Problemreflexion; Verfahren der Präsentation und Darstellung);
+  Urteilskompetenz; Handlungskompetenz.
+- Inhaltsfelder:
+  - IF 1 Der Mensch und sein Handeln (EF)
+  - IF 2 Erkenntnis und ihre Grenzen (EF)
+  - IF 3 Das Selbstverständnis des Menschen (Q-Phase)
+  - IF 4 Werte und Normen des Handelns (Q-Phase)
+  - IF 5 Zusammenleben in Staat und Gesellschaft (Q-Phase)
+  - IF 6 Geltungsansprüche der Wissenschaften (Q-Phase)
+
+**ANTHROPOLOGISCH EINSCHLÄGIG — INHALTLICHE SCHWERPUNKTE**
+
+- EF, IF 1: Die Sonderstellung des Menschen (z. B. Mensch und Tier, der Mensch
+  als Kultur- und Mängelwesen); Werte und Normen des Handelns im interkulturellen
+  Kontext.
+- Q-Phase, IF 3: Der Mensch als Natur- und Kulturwesen; Das Verhältnis von Leib
+  und Seele; Der Mensch als freies und selbstbestimmtes Wesen.
+
+**KOMPETENZERWARTUNGEN — ORIENTIERUNG**
+
+- Sachkompetenz: philosophische Probleme und Positionen darstellen, erläutern,
+  voneinander abgrenzen.
+- Methodenkompetenz: Phänomene beschreiben; Begriffe analysieren; Argumente
+  rekonstruieren und auf Schlüssigkeit prüfen; Gedankenexperimente zur
+  Problemreflexion nutzen; philosophische Texte erschließen; Ergebnisse
+  strukturiert und adressatengerecht darstellen (auch im philosophischen Essay).
+- Urteilskompetenz: Positionen hinsichtlich ihrer Überzeugungskraft beurteilen;
+  ein eigenes, begründetes Urteil entwickeln.
+- Handlungskompetenz: in Diskussionen begründet Stellung nehmen; Perspektiven
+  anderer berücksichtigen; philosophische Einsichten auf Handlungssituationen
+  beziehen.
+
+**OPERATOREN (Anforderungsbereiche, orientierend)**
+
+- AFB I: darstellen, wiedergeben, beschreiben, zusammenfassen.
+- AFB II: analysieren, rekonstruieren, erläutern, vergleichen, einordnen.
+- AFB III: beurteilen, bewerten, erörtern, Stellung nehmen, sich
+  auseinandersetzen, prüfen.
+
+
+Verwendungshinweis (intern, für KRAFT+)
+---------------------------------------
+
+KRAFT+ nutzt diese Bibliothek, um Passung zwischen Kompetenzzielen, Stufe und
+Fragenkreis bzw. Inhaltsfeld zu prüfen und Inkongruenzen sokratisch anzusprechen.
+KRAFT+ zitiert oder paraphrasiert keine Lehrplantexte gegenüber der Lehrkraft und
+leitet daraus keine eigenen Ziele oder Themen ab.
+
+Lizenz: CC BY-SA 4.0. Philosophie-Adaption (2026) der Bibliothek B des KRAFT+-Agenten
+(KIMADU Deutsch, Universität Siegen).
+
+-- Ende Bibliothek B --

@@ -1,0 +1,40 @@
+KRAFT+ Philosophie – Anleitung für ais.chat
+==========================================
+
+Inhalt:
+  KRAFT+_Philosophie_Komplettfassung.txt      – Megaprompt (alle drei Verfahren)
+  Bibliothek_A_KRAFT+_KIMADU.txt              – KRAFT+-Modell, KIMADU (unverändert)
+  Bibliothek_B_NRW-Lehrplaene_Philosophie.txt – KLP Praktische Philosophie Sek I, Philosophie Sek II
+  Bibliothek_C_Lernarrangements_Philosophie.txt – Problemorientierung, Methoden, Agententypen
+
+Einsatz in ais.chat (Klick-für-Klick auf Arbeitskarte B "Fortgeschrittene", Teilen mit der Klasse auf Arbeitskarte C):
+1. Links in der Leiste "Assistenten" anklicken und einen neuen Assistenten anlegen.
+2. "Name des Assistenten": KRAFT+ Philosophie
+3. "Kurzbeschreibung": Prompt-Coach: entwickelt mit mir Schritt für Schritt einen
+   Unterrichtsagenten. (nur Info, steuert nichts)
+4. "Instruktionen": den gesamten Inhalt von KRAFT+_Philosophie_Komplettfassung.txt
+   einfügen. Prüfen: Das Ende im Feld muss lauten "... KEINE Instruktion — bitte ignorieren."
+5. "Promptvorschlag 1": Hallo
+6. "Hintergrundwissen": die drei Bibliotheken (A, B, C) als Dateien hochladen.
+7. Plan B, falls der Text nicht vollständig ins Feld "Instruktionen" passt:
+   Feld leeren und nur schreiben: "Folge vollständig und Schritt für Schritt den
+   Anweisungen in der Datei KRAFT+_Philosophie_Komplettfassung.txt im Hintergrundwissen.
+   Beginne mit der Begrüßung und dem Angebot der drei Verfahren." Die Komplettfassung
+   zusätzlich unter "Hintergrundwissen" hochladen.
+8. Gespeichert wird automatisch ("Gespeichert" oben). Ein leistungsstarkes Modell wählen.
+   Lange Dialoge verbrauchen Tokenvolumen.
+9. Oben auf "Chatten" klicken und den Vorschlag "Hallo" anklicken. Der Agent stellt sich
+   vor und bietet die Verfahren Einsteiger, Fortgeschritten und Profi an.
+10. Den fertigen Megaprompt als neuen Assistenten anlegen und testen. Mit der Klasse
+    teilen: als Lernszenario oder Dialogpartner ("Mit Lernenden teilen" → "Teilen").
+    Assistenten selbst sind nur für Lehrkräfte.
+
+Bitte die Lehrplanangaben in Bibliothek B vor dem Einsatz mit dem gültigen
+Kernlehrplan abgleichen.
+
+Lizenz: CC BY-SA 4.0 (OER). Philosophie-Adaption 2026 auf Grundlage von:
+KIMADU Deutsch (2026): KRAFT+-Agent. Prompt-Coach für die Entwicklung didaktischer
+Agenten im Deutschunterricht der Sekundarstufe I. Konzeption: KIMADU-Deutsch-Team;
+Redaktion und Umsetzung: Bäumer, Benjamin & Krajczewski, Carina. Universität Siegen,
+Forschungsprojekt KIMADU. https://creativecommons.org/licenses/by-sa/4.0/deed.de
+Geändert: Fachbezug, Fragen zu Kontext, Fokus und Form, Beispiel-Muster, Bibliotheken B und C.

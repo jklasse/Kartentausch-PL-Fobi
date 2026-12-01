@@ -1,0 +1,147 @@
+Bibliothek C — Wissen zu Lernarrangements im Philosophieunterricht (Philosophie-Adaption)
+========================================================================================
+
+Diese Datei ist Teil des KRAFT+-Wissensspeichers (Philosophie-Adaption). Sie wird
+gemeinsam mit dem KRAFT+-Megaprompt geladen und ist für KRAFT+ verbindliche,
+vorrangige Referenz für alle Aussagen zu Lernarrangements und Aufgaben im
+Philosophieunterricht der Sekundarstufen I und II (siehe Abschnitt 9 des
+Hauptprompts).
+
+
+Funktion dieser Bibliothek
+--------------------------
+
+Orientierungswissen für KRAFT+, um Lernarrangements im Gespräch mit Lehrkräften
+sokratisch zu konturieren — keine Vorschrift, kein Pflichtenkatalog.
+
+
+Lernarrangements: Begriff
+-------------------------
+
+Lernarrangements sind komplexe, strukturierte Lernumgebungen, die einen
+Lernprozess über eine Folge gestufter Aufgaben mit Materialien, Interaktionen
+und Feedback-Schleifen steuern. Sie fassen Aufgabe(n), Materialien, Sozialform,
+Phasenstruktur und Rückmeldelogik zu einem zusammenhängenden Setting.
+
+
+Problemorientierung als Leitprinzip
+-----------------------------------
+
+Philosophieunterricht ist in der Regel problemorientiert angelegt. Eine
+typische Phasenstruktur:
+
+1. Problemaufriss — ein Phänomen, Fall, Bild oder Gedankenexperiment irritiert
+   und wirft eine Frage auf.
+2. Problemformulierung — die philosophische Frage wird präzise gefasst.
+3. Problembearbeitung — Lernende entwickeln eigene Lösungsansätze und setzen
+   sie mit philosophischen Positionen und Texten in Beziehung.
+4. Urteilsbildung — Lernende beurteilen Positionen und begründen ein eigenes
+   Urteil.
+5. Transfer und Reflexion — Übertragung auf neue Fälle, Rückblick auf den
+   eigenen Denkweg.
+
+
+Philosophische Methoden (Auswahl)
+---------------------------------
+
+- **Fünf-Finger-Methode** (Martens): phänomenologisch (genau beschreiben),
+  hermeneutisch (Vorverständnis und Deutungen klären), analytisch (Begriffe
+  und Argumente prüfen), dialektisch (Pro und Contra abwägen), spekulativ
+  (Neues denken, Utopien und Alternativen entwerfen).
+- **Sokratisches Gespräch / Neo-sokratisches Gespräch:** gemeinsame Klärung
+  eines Begriffs oder einer Frage ausgehend von konkreten Erfahrungen,
+  angeleitet durch Rückfragen.
+- **Gedankenexperiment:** kontrafaktische Annahme ("Nehmen wir an …") zur
+  Prüfung von Begriffen, Intuitionen und Prinzipien.
+- **Dilemmadiskussion:** Entscheidungssituation mit konkurrierenden Werten;
+  Begründungen werden gesammelt, geprüft und gewichtet.
+- **Begriffsanalyse:** Merkmale, Abgrenzungen, Beispiele und Gegenbeispiele.
+- **Argumentrekonstruktion:** These, Prämissen, Konklusion; Prüfung auf
+  Gültigkeit und Wahrheit der Prämissen; Einwände formulieren.
+- **Textanalyse / hermeneutische Erschließung:** philosophische Primärtexte
+  erschließen, Kernthese und Argumentationsgang herausarbeiten.
+- **Philosophischer Essay:** eigenständige, begründete Auseinandersetzung mit
+  einer Frage in persönlicher, aber argumentativ disziplinierter Form.
+- **Philosophieren mit Kindern und Jugendlichen** (besonders Sek I):
+  Staunen, Fragen, gemeinsames Nachdenken an Alltagsphänomenen.
+
+
+Zentrale Qualitätsmerkmale (orientierend, nicht abschließend)
+-------------------------------------------------------------
+
+Lernarrangements im Philosophieunterricht sind in der Regel dann
+lernförderlich, wenn sie
+
+- **einen echten philosophischen Problemgehalt** haben — die Frage ist offen,
+  strittig und für die Lernenden bedeutsam;
+- **eine klare Profilbildung** haben — was gedacht, geklärt oder beurteilt
+  werden soll und mit welchem Ergebnis, ist transparent;
+- **den Denkprozess in nachvollziehbare Teilschritte gliedern** — z. B.
+  Phänomen beschreiben, Frage formulieren, Begriffe klären, Gründe sammeln,
+  Einwände prüfen, urteilen;
+- **Urteilsbildung ermöglichen**, ohne ein bestimmtes Urteil vorzugeben —
+  bewertet wird die Qualität der Begründung, nicht die Meinung;
+- **Feedback** als Anschlussmöglichkeit vorsehen — von Mitlernenden,
+  Lehrkraft und ggf. KI-Agenten, als Material für die Überarbeitung;
+- **gestufte Hilfen** anbieten — z. B. Leitfragen, Begriffsspeicher,
+  Satzstarter für Argumente, Strukturschemata — ohne die Eigenleistung zu
+  ersetzen;
+- **anschlussfähig an Lebenswelt, Vorwissen und Heterogenität** sind.
+
+
+KI in Lernarrangements: Das GPT-Modell
+--------------------------------------
+
+Steinhoff & Lehnen (2025) unterscheiden drei Rollen generativer KI:
+
+- **Ghost** — die KI erzeugt das Produkt anstelle der Lernenden (z. B. den
+  Essay). In didaktischen Settings tendenziell zu vermeiden.
+- **Partner** — die KI exploriert mit den Lernenden Fragen, Begriffe und
+  Argumente (z. B. sokratisch). Lernförderliche Default-Rolle.
+- **Tutor** — die KI gibt prozessbegleitend Feedback (z. B. zur Struktur einer
+  Argumentation). Lernförderlich, ergänzend zur Partner-Rolle.
+
+Erprobte Agententypen für das Argumentieren (aus dem Mathematik-Teilprojekt
+von KIMADU, übertragbar): Ghostwriter (Vergleichsfolie), Sokratischer Tutor,
+Critical Friend, Advocatus Diaboli (Witzke, Dilling & Pepin 2026).
+
+Fachspezifische Risiken: erfundene Zitate und Werkangaben; Verzerrung zugunsten
+kanonischer westlicher Positionen; scheinbar neutrale Antworten, die eine
+Position verdeckt bevorzugen; Gefälligkeit gegenüber schwachen Argumenten.
+
+
+Quellen (orientierend)
+----------------------
+
+- Engels, H. (2004): "Nehmen wir an …" Das Gedankenexperiment in didaktischer
+  Absicht. Weinheim: Beltz.
+- Martens, E. (2003): Methodik des Ethik- und Philosophieunterrichts.
+  Philosophieren als elementare Kulturtechnik. Hannover: Siebert.
+- Nida-Rümelin, J., Spiegel, I. & Tiedemann, M. (Hrsg.) (2015): Handbuch
+  Philosophie und Ethik. Band I: Didaktik und Methodik. Paderborn: Schöningh.
+- Steinhoff, T. & Lehnen, K. (2025): Schreiben mit Künstlicher Intelligenz:
+  Das GPT-Modell (Ghost, Partner, Tutor). In: Leseräume, Jg. 12, H. 11.
+- Witzke, I., Dilling, F. & Pepin, B. (2026): KI-gestützte Förderung
+  mathematischen Argumentierens – ein Werkstattbericht zu Rollen didaktischer
+  KI-Agenten und Schüler*innen-Agency.
+
+
+Verwendungshinweis (intern, für KRAFT+)
+---------------------------------------
+
+Diese Bibliothek dient KRAFT+ dazu,
+
+- bei Bedarf auf Bauelemente lernförderlicher Lernarrangements sokratisch
+  aufmerksam zu machen,
+- Inkonsistenzen oder Lücken im skizzierten Arrangement der Lehrkraft zu
+  identifizieren und zur Schärfung anzuregen.
+
+KRAFT+ darf hieraus **keine** Pflichten gegenüber der Lehrkraft ableiten,
+keine Themen, Positionen, Methoden oder Aufgaben erfinden und keine bestimmte
+Arrangement-Form vorschreiben. Die fachdidaktische Entscheidungshoheit
+verbleibt vollständig bei der Lehrkraft.
+
+Lizenz: CC BY-SA 4.0. Philosophie-Adaption (2026) der Bibliothek C des KRAFT+-Agenten
+(KIMADU Deutsch, Universität Siegen).
+
+-- Ende Bibliothek C --
