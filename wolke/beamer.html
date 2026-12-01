@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wortwolke Beamer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Beamer view: question on top, cloud fills the stage, QR panel on the right (toggle with Q) */
+:root{
+  --bg:#FFFFFF; --surface:#F3F7FA; --ink:#13283A; --muted:#5B6D7D; --line:#D5E1EA;
+  --accent:#1C8FCB; --warm:#E07A3F;
+  --c1:#1C8FCB; --c2:#E07A3F; --c3:#13283A; --c4:#2A8C7E; --c5:#7A4E9C;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1A24; --surface:#16273A; --ink:#E6EEF4; --muted:#9DB0C0; --line:#2A4157;
+  --accent:#4FB3E8; --warm:#F0995F;
+  --c1:#4FB3E8; --c2:#F0995F; --c3:#E6EEF4; --c4:#5CC4B2; --c5:#B48DD6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A24; --surface:#16273A; --ink:#E6EEF4; --muted:#9DB0C0; --line:#2A4157;
+  --accent:#4FB3E8; --warm:#F0995F;
+  --c1:#4FB3E8; --c2:#F0995F; --c3:#E6EEF4; --c4:#5CC4B2; --c5:#B48DD6; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden}
+.app{height:100vh;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:0 2vw;padding:3vh 2.5vw 2vh}
+header{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:2px solid var(--line);padding-bottom:1.6vh}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(1.4rem,3.6vw,3.2rem);line-height:1.15;margin:0;text-wrap:balance}
+.count{font:500 clamp(.9rem,1.3vw,1.2rem) var(--body);color:var(--muted);white-space:nowrap}
+.count b{font-family:var(--display);color:var(--warm);font-size:1.4em}
+#stage{position:relative;min-height:0;min-width:0}
+#cloud{position:absolute;inset:0;width:100%;height:100%}
+#cloud text{cursor:pointer;transition:transform .7s cubic-bezier(.2,.8,.2,1),font-size .7s,opacity .5s}
+#cloud text:hover{opacity:.55}
+@media (prefers-reduced-motion:reduce){#cloud text{transition:none}}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:clamp(1rem,2vw,1.6rem);text-align:center;padding:2rem}
+aside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;padding-left:2vw;border-left:2px solid var(--line);width:clamp(200px,22vw,360px)}
+aside .lead{font:600 clamp(.9rem,1.3vw,1.25rem) var(--body);margin:0;text-align:center}
+#qr{background:#fff;padding:10px;border-radius:12px;width:100%;line-height:0}
+#qr svg{width:100%;height:auto}
+.link{font:600 clamp(.85rem,1.25vw,1.2rem) var(--body);color:var(--accent);text-align:center;word-break:break-all;margin:0}
+body.noqr aside{display:none}
+body.noqr .app{grid-template-columns:1fr}
+.tools{position:fixed;right:12px;bottom:10px;display:flex;gap:6px;opacity:0;transition:opacity .25s}
+.tools:hover,.tools:focus-within,body.showtools .tools{opacity:1}
+.tools button{font:500 .8rem var(--body);padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tools button.danger{border-color:var(--warm);color:var(--warm)}
+.status{position:fixed;left:12px;bottom:10px;font-size:.75rem;color:var(--muted)}
+.status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#aaa;margin-right:6px;vertical-align:middle}
+[hidden]{display:none!important}
+.status.on i{background:#2E8B57}.status.off i{background:var(--warm)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1 id="frage">…</h1>
+    <div class="count"><b id="n">0</b> <span id="nlabel">Beiträge</span></div>
+  </header>
+  <div id="stage">
+    <svg id="cloud" role="img" aria-label="Wortwolke"></svg>
+    <div class="empty" id="empty">Noch keine Stichwörter. Scannen Sie den QR-Code und schreiben Sie los.</div>
+  </div>
+  <aside>
+    <p class="lead">Mitmachen per Handy</p>
+    <div id="qr"></div>
+    <p class="link" id="link"></p>
+  </aside>
+</div>
+<div class="status" id="status"><i></i><span>Verbinde …</span></div>
+<div class="tools" aria-label="Steuerung">
+  <button id="tQr" title="Taste Q">QR ein/aus</button>
+  <button id="tFs" title="Taste F">Vollbild</button>
+  <button id="tPng">Als Bild speichern</button>
+  <button id="tShow" hidden>Ausgeblendete zeigen</button>
+  <button id="tReset" class="danger">Neu starten</button>
+</div>
+<script src="qrcode.js"></script>
+<script src="config.js"></script>
+<script>
+const C = window.WOLKE, $ = id => document.getElementById(id);
+const KEY = "wolke-" + C.KANAL;
+$("frage").textContent = C.FRAGE;
+
+/* ---------- Speicher (nur dieser Browser) ---------- */
+let S = {msgs:{}, reset:0, hidden:[]};
+try{ const s = JSON.parse(localStorage.getItem(KEY) || "null"); if(s && s.msgs) S = Object.assign(S, s); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- QR und Link zur Eingabeseite ---------- */
+const inputUrl = new URL("./" + location.search, location.href).href;
+$("link").textContent = inputUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+if(location.protocol === "file:"){ $("qr").style.cssText = "background:none;line-height:1.4;color:var(--muted);font-size:.9rem"; $("qr").textContent = "QR-Code erscheint, sobald die Seite im Internet liegt."; }
+else { const q = qrcode(0, "M"); q.addData(inputUrl); q.make(); $("qr").innerHTML = q.createSvgTag({cellSize:8, margin:2}); }
+
+/* ---------- Nachrichten empfangen (ntfy.sh) ---------- */
+function ingest(m){
+  if(!m || m.event !== "message" || !m.id || S.msgs[m.id]) return false;
+  if(m.time * 1000 < S.reset) return false;
+  let d; try{ d = JSON.parse(m.message); }catch(e){ return false; }
+  if(!d || !Array.isArray(d.w)) return false;
+  const w = d.w.filter(x => typeof x === "string").map(x => x.replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean).slice(0, 3);
+  if(!w.length) return false;
+  S.msgs[m.id] = {t:m.time, w};
+  return true;
+}
+let es = null, dirty = false;
+function setStatus(on){ const el = $("status"); el.className = "status " + (on ? "on" : "off"); el.lastChild.textContent = on ? "Live verbunden" : "Verbindung unterbrochen, versuche erneut …"; }
+function connect(){
+  try{ if(es) es.close(); }catch(e){}
+  es = new EventSource(C.DIENST + "/" + C.KANAL + "/sse?since=all");
+  es.onopen = () => setStatus(true);
+  es.onerror = () => setStatus(false);
+  es.onmessage = e => { try{ if(ingest(JSON.parse(e.data))){ dirty = true; } }catch(err){} };
+}
+async function poll(){
+  try{
+    const r = await fetch(C.DIENST + "/" + C.KANAL + "/json?poll=1&since=all");
+    if(!r.ok) return;
+    (await r.text()).split("\n").forEach(l => { if(l.trim()){ try{ if(ingest(JSON.parse(l))) dirty = true; }catch(e){} } });
+  }catch(e){}
+}
+setInterval(() => { if(es && es.readyState !== 1) poll(); }, 20000);
+setInterval(() => { if(dirty){ dirty = false; save(); render(); } }, 600);
+
+/* ---------- Wörter zählen ---------- */
+function norm(w){ return w.toLowerCase().replace(/[.,;:!?„“"'»«()]+/g, "").replace(/\s+/g, " ").trim(); }
+function tally(){
+  const map = new Map();
+  Object.values(S.msgs).forEach(m => m.w.forEach(w => {
+    const k = norm(w); if(!k) return;
+    const e = map.get(k) || {k, n:0, forms:{}};
+    e.n++; e.forms[w] = (e.forms[w] || 0) + 1; map.set(k, e);
+  }));
+  return [...map.values()].filter(e => !S.hidden.includes(e.k)).map(e => {
+    const label = Object.entries(e.forms).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+    return {k:e.k, n:e.n, label};
+  }).sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, "de"));
+}
+
+/* ---------- Layout: Spirale, waagerecht, ohne Überlappung ---------- */
+const meas = document.createElement("canvas").getContext("2d");
+const FONT = '650 {s}px Fraunces, Georgia, serif';
+function hash(s){ let h = 0; for(const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h); }
+let LAST = [];
+function layout(items, W, H){
+  if(!items.length) return [];
+  const max = items[0].n, min = items[items.length - 1].n;
+  const base = Math.min(W, H);
+  let hi = base * (items.length < 4 ? .22 : .2), lo = Math.max(16, base * .05);
+  for(let attempt = 0; attempt < 14; attempt++){
+    const placed = [], out = [];
+    let ok = true;
+    for(const it of items){
+      const r = max === min ? (items.length < 4 ? 1 : .45) : Math.sqrt((it.n - min) / (max - min));
+      const size = lo + (hi - lo) * r;
+      meas.font = FONT.replace("{s}", size);
+      const w = meas.measureText(it.label).width + size * .3, h = size * 1.05;
+      let pos = null;
+      const start = hash(it.k) % 628 / 100;
+      for(let t = 0; t < 900 && !pos; t += .1){
+        const rad = 3 * t;
+        const x = W / 2 + rad * Math.cos(t + start) * (W / H) - w / 2;
+        const y = H / 2 + rad * Math.sin(t + start) - h / 2;
+        if(x < 0 || y < 0 || x + w > W || y + h > H){ if(rad > Math.max(W, H)) break; continue; }
+        if(placed.every(p => x + w <= p.x || p.x + p.w <= x || y + h <= p.y || p.y + p.h <= y)) pos = {x, y, w, h};
+      }
+      if(!pos){ ok = false; break; }
+      placed.push(pos);
+      out.push(Object.assign({}, it, {size, cx:pos.x + pos.w / 2, cy:pos.y + pos.h * .78, color:"var(--c" + (hash(it.k) % 5 + 1) + ")"}));
+    }
+    if(ok) return out;
+    hi *= .9; lo = Math.max(12, lo * .93);
+  }
+  return [];
+}
+function render(){
+  const items = tally();
+  const total = Object.keys(S.msgs).length;
+  $("n").textContent = total; $("nlabel").textContent = total === 1 ? "Beitrag" : "Beiträge";
+  $("empty").hidden = items.length > 0;
+  $("tShow").hidden = !S.hidden.length;
+  const box = $("stage").getBoundingClientRect(), W = Math.max(200, box.width), H = Math.max(150, box.height);
+  const svg = $("cloud"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  LAST = layout(items, W, H);
+  const keep = new Set(LAST.map(i => i.k));
+  [...svg.children].forEach(el => { if(!keep.has(el.dataset.k)) el.remove(); });
+  LAST.forEach(i => {
+    let el = [...svg.children].find(e => e.dataset.k === i.k);
+    if(!el){
+      el = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      el.dataset.k = i.k; el.setAttribute("text-anchor", "middle");
+      el.style.fontFamily = "Fraunces, Georgia, serif"; el.style.fontWeight = 650;
+      el.style.transform = `translate(${W / 2}px,${H / 2}px)`; el.style.opacity = 0; el.style.fontSize = "1px";
+      el.addEventListener("click", () => hideWord(el.dataset.k, el.dataset.label));
+      svg.appendChild(el); el.getBoundingClientRect();
+    }
+    el.textContent = i.label; el.dataset.label = i.label;
+    el.setAttribute("fill", i.color);
+    el.style.fontSize = i.size + "px"; el.style.opacity = 1;
+    el.style.transform = `translate(${i.cx}px,${i.cy}px)`;
+    const t = el.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "title"));
+    t.textContent = `${i.n}× · Klicken zum Ausblenden`;
+  });
+}
+
+/* ---------- Steuerung ---------- */
+let pendingHide = null;
+function hideWord(k, label){
+  if(pendingHide !== k){ pendingHide = k; flash(`„${label}“ ausblenden? Zum Bestätigen noch einmal anklicken.`); setTimeout(() => { if(pendingHide === k) pendingHide = null; }, 4000); return; }
+  pendingHide = null; S.hidden.push(k); save(); render(); flash(`„${label}“ ist ausgeblendet.`);
+}
+let flashT; function flash(txt){ const el = $("status"); el.lastChild.textContent = txt; clearTimeout(flashT); flashT = setTimeout(() => setStatus(es && es.readyState === 1), 4000); }
+function toggleQr(){ document.body.classList.toggle("noqr"); try{ localStorage.setItem(KEY + "-noqr", document.body.classList.contains("noqr") ? "1" : ""); }catch(e){} requestAnimationFrame(render); }
+try{ if(localStorage.getItem(KEY + "-noqr")) document.body.classList.add("noqr"); }catch(e){}
+function fullscreen(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+$("tQr").onclick = toggleQr; $("tFs").onclick = fullscreen;
+$("tShow").onclick = () => { S.hidden = []; save(); render(); };
+let resetArmed = false;
+$("tReset").onclick = () => {
+  if(!resetArmed){ resetArmed = true; $("tReset").textContent = "Wirklich alles leeren?"; setTimeout(() => { resetArmed = false; $("tReset").textContent = "Neu starten"; }, 4000); return; }
+  resetArmed = false; $("tReset").textContent = "Neu starten";
+  S = {msgs:{}, reset:Date.now(), hidden:[]}; save(); render();
+};
+$("tPng").onclick = () => {
+  const box = $("stage").getBoundingClientRect(), k = 2, cv = document.createElement("canvas");
+  const head = 90; cv.width = box.width * k; cv.height = (box.height + head) * k;
+  const ctx = cv.getContext("2d"), cs = getComputedStyle(document.documentElement);
+  ctx.scale(k, k); ctx.fillStyle = getComputedStyle(document.body).backgroundColor; ctx.fillRect(0, 0, box.width, box.height + head);
+  ctx.fillStyle = cs.getPropertyValue("--ink"); ctx.font = '650 30px Fraunces, Georgia, serif'; ctx.textAlign = "left"; ctx.fillText(C.FRAGE, 10, 45);
+  ctx.textAlign = "center";
+  LAST.forEach(i => { ctx.font = FONT.replace("{s}", i.size); ctx.fillStyle = cs.getPropertyValue("--c" + (hash(i.k) % 5 + 1)); ctx.fillText(i.label, i.cx, i.cy + head); });
+  const a = document.createElement("a"); a.download = "Wortwolke.png"; a.href = cv.toDataURL("image/png"); a.click();
+};
+document.addEventListener("keydown", e => {
+  if(e.target.tagName === "INPUT") return;
+  if(e.key === "q" || e.key === "Q") toggleQr();
+  else if(e.key === "f" || e.key === "F") fullscreen();
+  else if(e.key === "h" || e.key === "H") document.body.classList.toggle("showtools");
+});
+let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(render, 200); });
+
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { render(); connect(); });
+</script>
+</body>
+</html>
