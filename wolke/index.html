@@ -44,7 +44,7 @@ footer{font-size:.8rem;color:var(--muted)}
 .cat{margin:6px 0 -4px;font:600 1rem var(--body);display:flex;align-items:center;gap:8px}
 .cat::before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor}
 .cat.chance{color:var(--ok)}.cat.risk{color:var(--warm)}
-.sr{font-size:0}.sr input{font-size:1.15rem}
+.sr{font-size:.85rem}
 .thanks li.r{border-color:var(--warm)}.thanks li.c{border-color:var(--ok)}
 </style>
 </head>
@@ -58,11 +58,11 @@ footer{font-size:.8rem;color:var(--muted)}
 
   <form class="card" id="form" autocomplete="off">
     <p class="cat chance" id="lc">Chancen</p>
-    <label class="sr">Chance 1<input id="c1" maxlength="40" enterkeyhint="next" placeholder="Chance"></label>
-    <label class="sr">Chance 2<input id="c2" maxlength="40" enterkeyhint="next" placeholder="weitere Chance (freiwillig)"></label>
+    <label class="sr">Chance 1<input id="c1" maxlength="40" enterkeyhint="next"></label>
+    <label class="sr">Weitere Chance (freiwillig)<input id="c2" maxlength="40" enterkeyhint="next"></label>
     <p class="cat risk" id="lr">Risiken</p>
-    <label class="sr">Risiko 1<input id="r1" maxlength="40" enterkeyhint="next" placeholder="Risiko"></label>
-    <label class="sr">Risiko 2<input id="r2" maxlength="40" enterkeyhint="send" placeholder="weiteres Risiko (freiwillig)"></label>
+    <label class="sr">Risiko 1<input id="r1" maxlength="40" enterkeyhint="next"></label>
+    <label class="sr">Weiteres Risiko (freiwillig)<input id="r2" maxlength="40" enterkeyhint="send"></label>
     <button class="btn" id="send" type="submit">Absenden</button>
     <p class="msg" id="msg" role="status"></p>
   </form>
